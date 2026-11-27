@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Data mentah (dibagikan lewat Google Drive)
+data/raw/
+processed_AIS_dataset.csv
+mv_*.txt
+
+# Rahasia
+.env~$* # abaikan file sementara Word
+*.zip

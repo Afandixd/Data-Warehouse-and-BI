@@ -1,0 +1,25 @@
+{
+  "dataset_name": "mv_production_waterdepth.txt",
+  "total_records": 31721,
+  "unique_leases": 31721,
+  "missing_records": 0,
+  "exact_duplicates": 0,
+  "lease_duplicates": 0,
+  "depth_unit": "feet",
+  "min_depth_ft": 0.0,
+  "max_depth_ft": 3402.0,
+  "max_depth_m_converted": 1036.9,
+  "mean_depth_ft": 703.48,
+  "median_depth_ft": 130.0,
+  "shallow_leases_count": 19251,
+  "deepwater_leases_count": 12441,
+  "ultradeep_leases_count": 29,
+  "production_matching": {
+    "total_producing_leases": 3983,
+    "matched_leases": 3954,
+    "unmatched_leases": 29,
+    "match_rate_pct": 99.27,
+    "matched_oil_coverage_pct": 99.961,
+    "unmatched_oil_volume_stb": 9266486.0
+  }
+}

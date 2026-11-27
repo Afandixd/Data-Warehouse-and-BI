@@ -1,0 +1,20 @@
+{
+  "dataset_total": "mv_productionsum.txt",
+  "dataset_deepwater": "mv_productionsumwd.txt",
+  "rows_count": 39,
+  "year_min": 1985,
+  "year_max": 2023,
+  "pivotal_deepwater_year": 2000,
+  "oil_wd_share_1985": 6.01,
+  "oil_wd_share_2000": 51.84,
+  "oil_wd_share_2023": 94.09,
+  "gas_wd_share_1985": 0.83,
+  "gas_wd_share_2023": 79.62,
+  "reconciliation": {
+    "oil_definition": "OIL_STB = LEASE_OIL_PROD + LEASE_CONDN_PROD (Crude Oil + Lease Condensate)",
+    "gas_definition": "GAS_MCF = LEASE_GWG_PROD + LEASE_OWG_PROD (Gas-Well Gas + Oil-Well Gas)",
+    "mean_liquids_diff_pct": 0.0835,
+    "mean_gas_diff_pct": 0.3191,
+    "status": "RECONCILED_SUCCESS"
+  }
+}

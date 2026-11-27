@@ -1,0 +1,34 @@
+{
+  "dataset_name": "mv_productiondata.txt",
+  "total_records": 873081,
+  "total_columns": 11,
+  "columns": [
+    "LEASE_NUMBER",
+    "PROD_MONTH",
+    "PROD_YEAR",
+    "LEASE_OIL_PROD",
+    "LEASE_GWG_PROD",
+    "LEASE_CONDN_PROD",
+    "LEASE_OWG_PROD",
+    "LEASE_WTR_PROD",
+    "LEASE_PROD_COMP",
+    "TRIM_LEASE_NUM",
+    "TOTAL_GAS_PROD"
+  ],
+  "unique_leases": 3983,
+  "year_range": [
+    1947,
+    2026
+  ],
+  "missing_records_lease_number": 19,
+  "exact_duplicates": 0,
+  "business_key_duplicates": 0,
+  "peak_oil_year": 2025,
+  "peak_oil_volume_stb": 701362580.0,
+  "peak_gas_year": 1997,
+  "peak_gas_volume_mcf": 5260930814.0,
+  "zero_hydrocarbon_records": 119661,
+  "zero_hydrocarbon_pct": 13.71,
+  "top_oil_lease": "G07963",
+  "top_oil_lease_cum_stb": 673703294.0
+}

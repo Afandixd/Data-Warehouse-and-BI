@@ -1,0 +1,26 @@
+{
+  "overall": {
+    "scope": "overall",
+    "total_records": 1098966,
+    "eta_non_null": 1098966,
+    "eta_max": 72.0,
+    "capped_72h_records": 796842,
+    "capped_72h_pct": 72.51,
+    "median_all": 72.0,
+    "median_excluding_cap": 23.94,
+    "capped_pct_when_sog_eq_0": 89.13,
+    "capped_pct_when_sog_gt_0": 44.12
+  },
+  "cluster_2": {
+    "scope": "cluster_2",
+    "total_records": 434111,
+    "eta_non_null": 434111,
+    "eta_max": 72.0,
+    "capped_72h_records": 327210,
+    "capped_72h_pct": 75.37,
+    "median_all": 72.0,
+    "median_excluding_cap": 20.22,
+    "capped_pct_when_sog_eq_0": 97.1,
+    "capped_pct_when_sog_gt_0": 42.71
+  }
+}
