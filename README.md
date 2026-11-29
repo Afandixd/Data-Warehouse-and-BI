@@ -77,6 +77,26 @@ data/raw/boem/mv_productionsumwd.txt
 
 Direktori `data/raw/` merupakan lokasi utama dataset. Lima script EDA mencari file di direktori tersebut dan menggunakan salinan di root proyek sebagai fallback. Apabila kedua salinan tersedia, script tertentu juga memeriksa kesamaan file melalui checksum. Khusus `audit_ais_kpi.py`, dataset AIS wajib tersedia di `data/raw/ais/processed_AIS_dataset.csv`. Jangan mengubah file mentah.
 
+Pentaho ETL Output
+
+File hasil proses ETL menggunakan Pentaho Data Integration dapat diunduh melalui tautan Google Drive berikut:
+
+[Download Output Pentaho](https://drive.google.com/file/d/1K6Cey3_Ws9sA0OEgMlC2wdP1qoEOklul/view?usp=sharing)
+
+Setelah diunduh, ekstrak atau tempatkan seluruh file output ke dalam folder pentaho/output/ pada direktori proyek.
+
+File output meliputi:
+
+ais_cluster2.csv
+
+ais_stopped.csv
+
+ais_moving.csv
+
+boem_production.csv
+
+boem_waterdepth.csv
+
 ## Script Utama
 
 Jalankan dari root proyek dengan Python pada virtual environment:
