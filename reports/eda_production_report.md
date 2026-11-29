@@ -1,7 +1,7 @@
 # Laporan EDA: Dataset Produksi Bulanan BOEM (`mv_productiondata.txt`)
 **Proyek**: Offshore Supply Logistics Performance Analysis  
 **Tahap**: EDA Dataset Transaksional Produksi Migas  
-**Tanggal Eksekusi**: 2026-11-22  
+**Tanggal Eksekusi**: 2026-11-29  
 
 ---
 
@@ -33,6 +33,7 @@
 
 * **Missing Values**:
   * `LEASE_NUMBER` dan `TRIM_LEASE_NUM` memiliki **19 baris kosong** (0.002% dari total data).
+  * Dampak volume produksi dari 19 baris tanpa nomor lease: 1.759.624 STB minyak (0,0074% dari total) dan 1.932.628 MCF gas (0,0010% dari total). Baris ini disisihkan pada dataset bersih (873.062 baris).
   * 8 kolom lainnya memiliki **0 missing values** (100% lengkap).
 * **Duplikasi Baris**:
   * **0 baris duplikat persis** (*exact duplicate*).
@@ -40,19 +41,19 @@
 * **Validitas Nilai**:
   * Nilai bulan (`PROD_MONTH`) 100% valid berada pada rentang 1 hingga 12 (0 anomali).
   * Nilai numerik produksi tidak memiliki angka negatif (0 anomali nilai minus).
-  * Nilai nol (*zero production*): 119,661 baris (13.71%) mencatat nilai 0 untuk seluruh fluida, merepresentasikan fasilitas/lease yang sedang dalam status *shut-in*, perawatan, atau belum mengalirkan fluida pada bulan bersangkutan.
+  * Nilai nol (*zero hydrocarbon production*): 119.655 baris (13.71%) mencatat nilai 0 untuk produksi minyak dan gas, merepresentasikan fasilitas/lease yang sedang dalam status *shut-in*, perawatan, atau belum mengalirkan fluida pada bulan bersangkutan.
 
 ---
 
-## 3. Analisis Statistik Deskriptif
+## 3. Analisis Statistik Deskriptif (Dataset Bersih)
 
-| Metrik | `LEASE_OIL_PROD` (STB) | `TOTAL_GAS_PROD` (MCF) | `LEASE_WTR_PROD` (BBL) | `LEASE_CONDN_PROD` (BBL) | `LEASE_PROD_COMP` |
+| Metrik | `LEASE_OIL_PROD` (STB) | `TOTAL_GAS_PROD` (MCF) | `LEASE_WTR_PROD` (BBL) | `TOTAL_LIQUIDS` (STB) | `LEASE_PROD_COMP` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Rata-rata** | 27,189.27 | 224,995.34 | 28,594.92 | 3,248.64 | 4.43 |
-| **Standar Deviasi** | 123,239.97 | 610,767.14 | 73,573.68 | 20,378.16 | 7.96 |
+| **Rata-rata** | 27,187.84 | 224,998.02 | 28,595.50 | 30,436.56 | 4.43 |
+| **Standar Deviasi** | 123,240.04 | 544,345.76 | 73,574.37 | 125,717.50 | 7.96 |
 | **Nilai Minimum** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| **Median (50%)** | 0.0 | 29,355.00 | 2,240.00 | 2.0 | 2.0 |
-| **Nilai Maksimum** | 5,197,166.0 | 18,349,271.0 | 4,098,843.0 | 1,893,760.0 | 171.0 |
+| **Median (50%)** | 0.0 | 54,394.00 | 2,240.00 | 1,529.00 | 2.0 |
+| **Nilai Maksimum** | 5,197,166.0 | 16,166,102.0 | 4,098,843.0 | 5,197,166.0 | 171.0 |
 
 *Catatan: Distribusi produksi bersifat sangat *right-skewed* (positif skewness tinggi). Sebagian besar volume produksi didorong oleh sejumlah kecil fasilitas megastruktur offshore.*
 
@@ -61,16 +62,17 @@
 ## 4. Tren Produksi & Implikasi Terhadap Logistik Maritim
 
 1. **Evolusi Komoditas**:
-   * **Puncak Produksi Gas**: Terjadi pada tahun **1997** sebesar **5,260.93 Juta MCF**, kemudian mengalami penurunan tajam seiring habisnya cadangan gas dangkal (*shallow water*).
-   * **Puncak Produksi Minyak**: Terjadi pada tahun **2025** sebesar **701.36 Juta STB** (dan tren 2019–2023 tetap di kisaran >630 Juta STB/tahun), didorong oleh ekspansi proyek *deepwater* dan *ultra-deepwater*.
+   * **Puncak Produksi Gas**: Terjadi pada tahun **1997** sebesar **5,260.93 Juta MCF**, kemudian mengalami penurunan seiring penuaan reservoir dangkal.
+   * **Puncak Produksi Minyak**: Tahun penuh terakhir dengan produksi tertinggi tercatat pada **2025** sebesar **700.99 Juta STB** (pada data bersih), didorong oleh operasi platform perairan dalam (*deepwater*).
+   * **Data Tahun 2026**: Dataset memuat data parsial 10 bulan (Januari–Oktober 2026) dengan volume minyak 524.24 Juta STB, sehingga tidak dapat diperbandingkan langsung sebagai penurunan tahunan tanpa penyesuaian periode.
    * **Puncak Produced Water**: Terjadi pada tahun **2003** (642.23 Juta BBL).
-2. **Korelasi Terhadap Kebutuhan Logistik (Supply Vessels)**:
-   * Meskipun jumlah lease aktif menurun dari puncaknya (sekitar >1,500 lease pada tahun 1990-an menjadi ~550 lease aktif pada 2024–2026), volume minyak yang diproduksi tetap berada pada rekor tertinggi.
-   * Ini membuktikan konsolidasi operasional ke platform *deepwater* raksasa (*spar*, *TLP*, *FPSO*), yang membutuhkan kapal pasokan (*Offshore Supply Vessels* / OSV) berkapasitas besar dan berjarak jelajah lebih jauh dari pelabuhan logistik darat.
+2. **Korelasi Kontekstual Terhadap Aktivitas Logistik Maritim**:
+   * Walaupun jumlah lease aktif menurun dari puncaknya (sekitar >1,500 lease pada dekade 1990-an menjadi ~550 lease aktif pada 2024–2026), volume minyak yang diproduksi tetap berada pada tingkat tinggi.
+   * Hal ini mencerminkan konsolidasi operasional ke platform skala besar di perairan dalam yang membutuhkan dukungan logistik maritim terencana dan andal dari fasilitas pendukung di pesisir pantai.
 
 ---
 
-## 5. Top 10 Lease Penghasil Minyak Terbesar (Kandidat Pusat Permintaan Logistik)
+## 5. Top 10 Lease Berdasarkan Produksi Minyak Kumulatif
 
 | Rank | `LEASE_NUMBER` | Kumulatif Minyak (STB) | Kumulatif Gas (MCF) | Rentang Aktif | Total Bulan Aktif |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -90,7 +92,8 @@
 ## 6. Output & Visualisasi yang Telah Dihasilkan
 
 Grafik resolusi tinggi (300 DPI) telah tersimpan di direktori `reports/figures/`:
-1. `reports/figures/01_annual_production_trends.png`: Tren tahunan 4 fluida (Minyak, Gas, Air Terproduksi, Kondensat).
-2. `reports/figures/02_active_leases_vs_production.png`: Perbandingan jumlah lease aktif vs. volume produksi minyak tahunan.
-3. `reports/figures/03_production_distribution_log_boxplots.png`: Boxplot skala logaritmik menunjukkan sebaran dan outlier volume bulanan.
-4. `reports/figures/04_top10_oil_producing_leases.png`: Diagram batang Top 10 lease penghasil minyak terbesar.
+1. `reports/figures/01_annual_production_trends.png`: Tren tahunan 4 fluida (Minyak, Gas, Air Terproduksi, Kondensat) periode 1980–2025.
+2. `reports/figures/02_active_leases_vs_production.png`: Perbandingan jumlah lease aktif vs. volume produksi minyak tahunan (1980–2025).
+3. `reports/figures/04_top10_oil_producing_leases.png`: Diagram batang Top 10 lease berdasarkan produksi minyak kumulatif.
+4. `reports/annual_production_summary.csv` & `reports/top10_oil_producing_leases.csv`.
+5. `reports/eda_boem_production_metrics.json`.

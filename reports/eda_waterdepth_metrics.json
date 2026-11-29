@@ -14,6 +14,7 @@
   "shallow_leases_count": 19251,
   "deepwater_leases_count": 12441,
   "ultradeep_leases_count": 29,
+  "ultradeep_production_status": "Tidak dapat ditentukan (unmatched - 0 dari 29 lease ultra-deepwater ditemukan pada data produksi bulanan)",
   "production_matching": {
     "total_producing_leases": 3983,
     "matched_leases": 3954,

@@ -1,17 +1,37 @@
 # Python
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
 
 # macOS
 .DS_Store
 
-# Data mentah (dibagikan lewat Google Drive)
+# Raw datasets
 data/raw/
 processed_AIS_dataset.csv
 mv_*.txt
 
-# Rahasia
-.env~$* # abaikan file sementara Word
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files and archives
+*.tmp
 *.zip
+.env~$*
+
+# Pentaho generated files
+pentaho/output/
+pentaho/**/*.log
+pentaho/**/*.txt
+*.log
+
+# Temporary generated datasets
+ais_cluster2.txt
+# Pentaho generated outputs
+pentaho/output/
+
+# Execution logs
+*.log

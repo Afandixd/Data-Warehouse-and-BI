@@ -11,10 +11,11 @@
   "gas_wd_share_1985": 0.83,
   "gas_wd_share_2023": 79.62,
   "reconciliation": {
-    "oil_definition": "OIL_STB = LEASE_OIL_PROD + LEASE_CONDN_PROD (Crude Oil + Lease Condensate)",
-    "gas_definition": "GAS_MCF = LEASE_GWG_PROD + LEASE_OWG_PROD (Gas-Well Gas + Oil-Well Gas)",
+    "oil_reconciliation_note": "Kedekatan rekonsiliasi numerik: OIL_STB sangat mendekati LEASE_OIL_PROD + LEASE_CONDN_PROD (selisih rata-rata 0.0835%)",
+    "gas_reconciliation_note": "Kedekatan rekonsiliasi numerik: GAS_MCF sangat mendekati LEASE_GWG_PROD + LEASE_OWG_PROD (selisih rata-rata 0.3191%)",
     "mean_liquids_diff_pct": 0.0835,
     "mean_gas_diff_pct": 0.3191,
+    "mean_oil_alone_diff_pct": 12.49,
     "status": "RECONCILED_SUCCESS"
   }
 }

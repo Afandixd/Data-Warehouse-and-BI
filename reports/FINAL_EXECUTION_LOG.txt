@@ -1,0 +1,366 @@
+==========================================
+FINAL ETL/EDA EXECUTION AUDIT
+Tanggal: Sat Nov 28 23:22:53 WIB 2026
+==========================================
+
+=== 1. PYTHON VERSION ===
+Python 3.14.3
+
+=== 2. DEPENDENCY CHECK ===
+No broken requirements found.
+
+=== 3. PYTHON SYNTAX CHECK ===
+Syntax check: PASS
+
+=== 4. EXECUTION: AIS DATASET ===
+===========================================================================
+STARTING AUDITED ETL/EDA: AIS Dataset (processed_AIS_dataset.csv)
+===========================================================================
+
+--- 1. FILE INTEGRITY VALIDATION ---
+Original file : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/processed_AIS_dataset.csv (241,343,614 bytes, MD5: 0e6965ccc07473019b474c767702841a)
+Raw copy file : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/data/raw/ais/processed_AIS_dataset.csv (241,343,614 bytes, MD5: 0e6965ccc07473019b474c767702841a)
+>> INTEGRITY CHECK PASSED: MD5 hash matches 100%.
+Loading data from: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/data/raw/ais/processed_AIS_dataset.csv
+
+--- 2. LOADING DATASET ---
+Total Rows    : 1,098,966
+Total Columns : 28
+Column Names  : ['MMSI', 'BaseDateTime', 'LAT', 'LON', 'SOG', 'COG', 'Heading', 'VesselName', 'IMO', 'CallSign', 'VesselType', 'Status', 'Length', 'Width', 'Draft', 'Cargo', 'TransceiverClass', 'dest_cluster', 'dest_lat', 'dest_lon', 'dist_km', 'SOG_kmh', 'ETA_min', 'VesselType_enc', 'Status_enc', 'Cargo_enc', 'ETA_hours', 'Speed_Category']
+Memory Usage  : 533.57 MB
+
+--- 3. DATA QUALITY CHECKS ---
+Columns with missing values (4):
+                  Missing_Count  Missing_Pct
+VesselName                 2465     0.224302
+IMO                      502446    45.719886
+CallSign                 122343    11.132556
+TransceiverClass              1     0.000091
+
+Exact duplicate rows: 29
+Grain duplicates on (MMSI, BaseDateTime): 78
+Valid LAT [-90, 90]: True (min=0.4608, max=50.1069)
+Valid LON [-180, 180]: True (min=-160.6010, max=-9.0000)
+Negative SOG count : 0
+SOG > 40 knots     : 3,350 (0.30%)
+dist_km range      : 6.31 to 5808.76 km
+ETA_hours capped at 72h: 796,842 (72.51%)
+
+--- 4. CLUSTER 2 SPATIAL FILTER & MOVEMENT CLASSIFICATION ---
+Cluster 2 Total Observations : 434,111 (39.50%)
+Cluster 2 Unique MMSI         : 3,513
+Cluster 2 Center Coordinates  : Lat 29.4809, Lon -92.2121
+
+Movement Breakdown in Cluster 2:
+  Moving  (Slow/Moderate/Fast) : 96,926 (22.33%)
+  Stopped (Stopped)            : 337,185 (77.67%)
+  Unknown / Missing Category   : 0 (0.00%)
+
+VesselType 31 Observations in Cluster 2:
+  Total VesselType 31        : 239,257 (55.11%)
+  Moving VesselType 31       : 56,568 (23.64%)
+
+--- 5. FORMULATION OF 6 OFFICIAL OFFSHORE LOGISTICS KPIS ---
+  KPI_1_Fleet_Movement_Activity_Rate_Pct            : 22.33
+  KPI_2_Average_Vessel_Operating_Speed_Knots        : 5.7
+  KPI_3_Fleet_Stopped_Activity_Ratio_Pct            : 77.67
+  KPI_4_Estimated_Transit_Duration_Hours            : 18.79
+  KPI_4_Median_Estimated_Transit_Duration_Hours     : 18.79
+  KPI_5_Average_Destination_Distance_KM             : 249.68
+  KPI_6_Offshore_Logistics_Fleet_Concentration_Pct  : 55.11
+
+  >> VALIDATION: KPI 1 + KPI 3 = 100.0% (Must be 100.0%)
+>> ALL BASELINE KPI ASSERTIONS PASSED WITH ZERO DISCREPANCY.
+
+--- 6. DISTANCE DISTRIBUTION INSPECTION (dist_km) ---
+count    434111.000000
+mean        249.677415
+std         134.073654
+min           6.725462
+5%          105.513437
+25%         162.851568
+50%         219.254088
+75%         282.472431
+90%         430.227963
+95%         516.696688
+99%         641.898741
+max        3228.659769
+Name: dist_km, dtype: float64
+Observations with straight-line distance > 1000 km: 526 (0.121%)
+
+--- 7. EXPORTING CLUSTER SUMMARY ---
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/ais_clusters_summary.csv
+
+--- 8. GENERATING CHARTS ---
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/12_ais_vessel_types_overall_vs_cluster2.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/13_ais_speed_category_and_sog_distribution.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/14_ais_spatial_scatter_density_cluster2.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/15_ais_kpi_dashboard_metrics.png
+
+Saved metrics: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/eda_ais_metrics.json
+Saved moving stats: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/ais_cluster2_moving_statistics.csv
+===========================================================================
+EDA AIS EXECUTION COMPLETED SUCCESSFULLY WITH ALL CHECKS PASSED.
+===========================================================================
+
+=== 5. EXECUTION: AIS ETA DISTRIBUTION ===
+===========================================================================
+STARTING AUDITED ETL/EDA: AIS ETA Distribution Analysis
+===========================================================================
+Loading data from: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/data/raw/ais/processed_AIS_dataset.csv
+Loaded columns: ['ETA_hours', 'SOG', 'dest_cluster', 'Speed_Category']
+Total Rows Loaded: 1,098,966
+
+--- 1. OVERALL NATIONWIDE ETA DISTRIBUTION ---
+  scope                       : overall_nationwide
+  total_records               : 1098966
+  eta_valid_records           : 1098966
+  eta_missing_records         : 0
+  eta_negative_records        : 0
+  eta_min                     : 0.1346
+  eta_max                     : 72.0
+  capped_72h_records          : 796842
+  capped_72h_pct              : 72.51
+  mean_all                    : 59.8889
+  median_all                  : 72.0
+  median_excluding_cap        : 23.9418
+
+--- 2. CLUSTER 2 (GULF OF MEXICO) ALL OBSERVATIONS ---
+  scope                       : cluster_2_all
+  total_records               : 434111
+  eta_valid_records           : 434111
+  eta_missing_records         : 0
+  eta_negative_records        : 0
+  eta_min                     : 0.1759
+  eta_max                     : 72.0
+  capped_72h_records          : 327210
+  capped_72h_pct              : 75.37
+  mean_all                    : 60.2545
+  median_all                  : 72.0
+  median_excluding_cap        : 20.2157
+
+--- 3. CLUSTER 2 MOVING OBSERVATIONS (KPI 4 BASIS) ---
+
+Cluster 2 Moving Observations ETA Summary:
+  scope                       : cluster_2_moving
+  total_records               : 96926
+  eta_valid_records           : 96926
+  eta_missing_records         : 0
+  eta_negative_records        : 0
+  eta_min                     : 0.1759
+  eta_max                     : 72.0
+  capped_72h_records          : 1563
+  capped_72h_pct              : 1.61
+  mean_all                    : 22.6123
+  median_all                  : 18.788
+  median_excluding_cap        : 18.525
+
+Cluster 2 Stopped Observations ETA Summary:
+  scope                       : cluster_2_stopped
+  total_records               : 337185
+  eta_valid_records           : 337185
+  eta_missing_records         : 0
+  eta_negative_records        : 0
+  eta_min                     : 2.6523
+  eta_max                     : 72.0
+  capped_72h_records          : 325647
+  capped_72h_pct              : 96.58
+  mean_all                    : 71.075
+  median_all                  : 72.0
+  median_excluding_cap        : 38.8003
+
+--- 4. STRICT BASELINE VALIDATION ---
+>> ALL ETA STATISTICAL ASSERTIONS PASSED WITH ZERO DISCREPANCY.
+>> KPI 4 RECONCILIATION CONFIRMED: Moving Median = 18.79 hours (18.79 h)
+
+Saved metrics: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/eda_eta_metrics.json
+
+--- 5. GENERATING VISUALIZATION ---
+Saved figure : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/16_ais_eta_hours_distribution.png
+===========================================================================
+EDA AIS ETA DISTRIBUTION ANALYSIS COMPLETED SUCCESSFULLY.
+===========================================================================
+
+=== 6. EXECUTION: BOEM PRODUCTION ===
+===========================================================================
+STARTING AUDITED ETL/EDA: BOEM Monthly Production Data (mv_productiondata.txt)
+===========================================================================
+
+--- 1. FILE INTEGRITY VALIDATION ---
+Original file : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/mv_productiondata.txt (55,575,857 bytes, MD5: 60e511d83f62fed71841f9529aeadfca)
+Raw copy file : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/data/raw/boem/mv_productiondata.txt (55,575,857 bytes, MD5: 60e511d83f62fed71841f9529aeadfca)
+>> INTEGRITY CHECK PASSED: MD5 hash matches 100%.
+Loading data from: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/data/raw/boem/mv_productiondata.txt
+
+--- 2. LOADING DATASET ---
+Total Rows    : 873,081
+Total Columns : 10
+Columns       : ['LEASE_NUMBER', 'PROD_MONTH', 'PROD_YEAR', 'LEASE_OIL_PROD', 'LEASE_GWG_PROD', 'LEASE_CONDN_PROD', 'LEASE_OWG_PROD', 'LEASE_WTR_PROD', 'LEASE_PROD_COMP', 'TRIM_LEASE_NUM']
+Memory Usage  : 144.73 MB
+
+--- 3. DATA QUALITY: MISSING VALUES, DUPLICATES & GRAIN INTEGRITY ---
+Columns with missing values (2):
+                Missing_Count  Missing_Pct
+LEASE_NUMBER               19     0.002176
+TRIM_LEASE_NUM             19     0.002176
+
+Exact duplicate rows: 0
+Grain duplicates on (LEASE_NUMBER, PROD_YEAR, PROD_MONTH): 0
+Invalid months count [not 1-12]: 0
+Production Year Range: 1947 to 2026
+Negative values per numeric column: {'LEASE_OIL_PROD': 0, 'LEASE_GWG_PROD': 0, 'LEASE_CONDN_PROD': 0, 'LEASE_OWG_PROD': 0, 'LEASE_WTR_PROD': 0, 'LEASE_PROD_COMP': 0}
+
+--- 4. MISSING LEASE_NUMBER AUDIT & IMPACT ASSESSMENT ---
+Records with missing LEASE_NUMBER: 19
+  Missing Lease Production Impact:
+    Oil Production        : 1,759,624 STB (0.0074% of raw total)
+    Gas Production (OWG)  : 1,932,628 MCF (0.0010% of raw total)
+    Water Production      : 37,098 BBL
+    Total Liquids         : 1,759,624 STB
+>> Clean production dataset row count: 873,062 (Removed 19 rows)
+
+--- 5. TRANSFORMATIONS: TOTAL_GAS_PROD & TOTAL_LIQUIDS ---
+Descriptive Statistics of Clean Production Data:
+                           mean            std  min      50%         max
+LEASE_OIL_PROD     27187.841678  123240.036669  0.0      0.0   5197166.0
+LEASE_GWG_PROD    186802.528121  516918.267763  0.0  21712.0  15952873.0
+LEASE_CONDN_PROD    3248.715083   20378.371430  0.0      2.0   1893760.0
+LEASE_OWG_PROD     38195.491451  154729.107210  0.0      0.0   6488273.0
+LEASE_WTR_PROD     28595.503531   73574.366907  0.0   2240.0   4098843.0
+LEASE_PROD_COMP        4.426113       7.956125  0.0      2.0       171.0
+TOTAL_GAS_PROD    224998.019571  544345.755531  0.0  54394.0  16166102.0
+TOTAL_LIQUIDS      30436.556761  125717.501456  0.0   1529.0   5197166.0
+
+Zero-hydrocarbon records: 119,655 (13.71%)
+
+--- 6. ANNUAL AGGREGATION & LEASE GRAIN PRESERVATION ---
+>> AGGREGATION INTEGRITY VERIFIED: Volume perfectly preserved across grains.
+Peak Oil Year  : 2025 (700.99 Million STB)
+Peak Gas Year  : 1997 (5260.93 Million MCF)
+Peak Water Year: 2003 (642.23 Million BBL)
+
+Top Cumulative Oil Producing Lease: G07963 (673,703,294 STB)
+
+--- 7. GENERATING VISUALIZATIONS ---
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/01_annual_production_trends.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/02_active_leases_vs_production.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/04_top10_oil_producing_leases.png
+
+--- 8. EXPORTING PROCESSED TABLES & METRICS ---
+Saved annual summary : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/annual_production_summary.csv
+Saved top 10 leases  : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/top10_oil_producing_leases.csv
+Saved metrics JSON   : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/eda_boem_production_metrics.json
+===========================================================================
+EDA BOEM MONTHLY PRODUCTION SCRIPT COMPLETED SUCCESSFULLY.
+===========================================================================
+
+=== 7. EXECUTION: BOEM PRODUCTION SUMMARY ===
+===========================================================================
+STARTING AUDITED ETL/EDA: BOEM Annual Summary & Deepwater Reconciliation
+===========================================================================
+
+--- 1. FILE INTEGRITY VALIDATION ---
+>> INTEGRITY CHECK PASSED: Hash matches 100%.
+
+--- 2. LOADING DATASETS & GRAIN VALIDATION ---
+mv_productionsum.txt   : 39 rows, cols: ['PROD_YEAR', 'OIL_STB', 'GAS_MCF']
+mv_productionsumwd.txt : 39 rows, cols: ['PROD_YEAR', 'OIL_STB', 'GAS_MCF']
+>> GRAIN VALIDATION PASSED: PROD_YEAR is strictly unique in both summary datasets.
+Year ranges: Total=(1985, 2023), Deepwater=(1985, 2023)
+
+--- 3. DEEPWATER INTEGRATION & SUBSET VALIDATION ---
+>> SUBSET INTEGRITY PASSED: Deepwater is strictly <= Total production across all 39 years.
+>> PIVOTAL DEEPWATER YEAR: Deepwater surpassed 50% of total oil in 2000 (51.84%)
+
+--- 4. MATHEMATICAL RECONCILIATION AGAINST DETAILED MONTHLY DATA ---
+Mean Abs Diff: OIL_STB vs LEASE_OIL_PROD alone        = 12.49%
+Mean Abs Diff: OIL_STB vs (Oil + Condensate) Liquids   = 0.0835%
+Mean Abs Diff: GAS_MCF vs (GWG + OWG) Total Gas       = 0.3191%
+>> DEFINITION CONFIRMED BY RECONCILIATION:
+   1. OIL_STB in summary file is Total Hydrocarbon Liquids (Crude Oil + Condensate).
+   2. GAS_MCF in summary file is Total Gas (Gas-Well Gas + Oil-Well Gas).
+
+--- 5. GENERATING CHARTS ---
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/09_productionsum_total_vs_deepwater.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/10_deepwater_share_evolution.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/11_reconciliation_productiondata_vs_productionsum.png
+
+--- 6. EXPORTING RECONCILIATION TABLES & METRICS ---
+Saved deepwater share : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/deepwater_contribution_annual.csv
+Saved reconciliation   : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/reconciliation_summary_vs_productiondata.csv
+Saved metrics JSON     : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/eda_productionsum_metrics.json
+===========================================================================
+EDA BOEM PRODUCTION SUMMARY SCRIPT COMPLETED SUCCESSFULLY.
+===========================================================================
+
+=== 8. EXECUTION: BOEM WATER DEPTH ===
+===========================================================================
+STARTING AUDITED ETL/EDA: BOEM Water Depth Data (mv_production_waterdepth.txt)
+===========================================================================
+
+--- 1. FILE INTEGRITY VALIDATION ---
+>> INTEGRITY CHECK PASSED: Hash matches 100%.
+
+--- 2. LOADING DATASET & DATA QUALITY CHECKS ---
+Total Rows    : 31,721
+Columns       : ['LEASE_NUMBER', 'MAX_WTR_DPTH']
+Missing values per column (Pre-cleaning):
+LEASE_NUMBER    0
+MAX_WTR_DPTH    0
+dtype: int64
+Exact duplicate rows: 0
+Duplicate LEASE_NUMBER: 0
+>> GRAIN VALIDATION PASSED: LEASE_NUMBER is strictly 1-to-1 unique master entity.
+Depth range: min=0.0 ft, max=3402.0 ft
+Zero depth records count    : 1
+Negative depth records count: 0
+
+--- 3. DEPTH CATEGORIZATION (BOEM STANDARD) ---
+                                       Total_Leases  Percentage
+DEPTH_TIER                                                     
+Deepwater (656-3280 ft / 200-1000m)           12441   39.220075
+Shallow Water (<656 ft / <200m)               19251   60.688503
+Ultra-Deepwater (>=3281 ft / >=1000m)            29    0.091422
+>> DEPTH TIER COUNTS VERIFIED: 19,251 Shallow, 12,441 Deepwater, 29 Ultra-Deepwater.
+
+--- 4. MERGE WITH MONTHLY PRODUCTION DATASET ---
+Unique Producing Leases in Production Data : 3,983
+Unique Leases in Water Depth Master Data   : 31,721
+Matched Leases                             : 3,954 (99.27%)
+Unmatched Producing Leases                 : 29 (0.73%)
+Unused Water Depth Leases                  : 27,767 (87.54%)
+
+Volume Coverage by Matched Leases:
+  Historical Oil Coverage : 99.961% (Unmatched oil: 9,266,486 STB)
+  Historical Gas Coverage : 99.776% (Unmatched gas: 440,534,911 MCF)
+Saved unmatched leases summary: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/unmatched_leases_summary.csv
+
+--- 5. PERFORMING VALIDATED MANY-TO-ONE MERGE ---
+>> MERGE INTEGRITY VERIFIED: Exactly many-to-one, 0 row inflation, 0 volume distortion.
+
+--- 6. AGGREGATING PRODUCTION BY DEPTH TIER ---
+                                     LEASE_NUMBER  ...    WTR_PCT
+DEPTH_TIER                                         ...           
+Deepwater (656-3280 ft / 200-1000m)           376  ...  13.609104
+Shallow Water (<656 ft / <200m)              3578  ...  86.390896
+
+[2 rows x 4 columns]
+Saved depth tier summary : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/production_by_depth_tier.csv
+Saved annual depth tier  : /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/annual_production_by_depth_tier.csv
+
+--- 7. GENERATING CHARTS ---
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/05_water_depth_distribution.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/06_depth_tier_shares_overall_vs_producing.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/07_annual_oil_production_by_depth_tier.png
+Saved: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/figures/08_lease_matching_and_oil_share.png
+Saved metrics JSON: /Users/irekk/Documents/Tubes DWBI/Data-Warehouse-and-BI/reports/eda_waterdepth_metrics.json
+===========================================================================
+EDA BOEM WATER DEPTH SCRIPT COMPLETED SUCCESSFULLY.
+===========================================================================
+
+=== 9. EXECUTION COMPLETED ===
+All scripts completed successfully.
+
+
+=== CATATAN AUDIT DOKUMENTASI — 29 NOVEMBER 2026 ===
+Log di atas dipertahankan sebagai rekaman eksekusi historis. Dalam revisi dokumentasi, label gas pada 19 baris tanpa LEASE_NUMBER ditafsirkan sebagai total GWG + OWG sesuai source code; persentase ETA Cluster 2 Stopped yang digunakan adalah 96.58% sesuai metrik JSON; dan rekonsiliasi OIL_STB terhadap LEASE_OIL_PROD saja menggunakan 12.49%. Script dan output JSON diperbarui untuk menghapus alias KPI 5 dan KPI 6 yang sudah tidak resmi. Pipeline tidak dijalankan ulang dalam sesi revisi karena dataset mentah tidak disertakan pada arsip.

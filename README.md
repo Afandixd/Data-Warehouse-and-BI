@@ -1,82 +1,73 @@
-# Offshore Logistics Performance Analysis
-**Tugas Besar Data Warehouse & Business Intelligence (DWBI)**
-Program Studi Sistem Informasi, Telkom University Surabaya, Semester 5
+# Data Warehouse and Business Intelligence — PT Batam Aero Technic
 
-Proyek ini menganalisis aktivitas transportasi laut (pergerakan armada kapal) sebagai bagian dari sistem logistik offshore di Gulf of Mexico. Pendekatannya: Data Warehouse, ETL, Data Mining, dan dashboard Business Intelligence.
+## Tujuan Proyek
 
-- **Sumber data utama:** AIS (Automatic Identification System), yaitu rekaman posisi dan kecepatan kapal pada 31 Maret 2022.
-- **Data pendukung:** BOEM (Bureau of Ocean Energy Management), yaitu data produksi migas, kedalaman perairan, dan ringkasan produksi tahunan.
+Proyek ini merancang solusi pengelolaan data terintegrasi untuk mendukung analisis kinerja logistik offshore pada studi kasus PT Batam Aero Technic. Topik analisis menggunakan *Offshore Supply Logistics Performance Analysis in Gulf of Mexico*, dengan mengolah data telemetri AIS dan data produksi offshore BOEM sebagai konteks aktivitas produksi.
 
-> **Sebelum mulai mengerjakan apa pun, baca:**
-> 1. `docs/MASTER_CONTEXT.md` → acuan utama scope, KPI, dan aturan proyek
-> 2. `AGENTS.md` → keputusan dan temuan terbaru (beberapa poin menggantikan isi master context)
+Analisis AIS menggambarkan observasi pergerakan kapal per timestamp, bukan transaksi pengiriman aktual. Data BOEM menggambarkan produksi minyak dan gas, bukan pengukuran langsung permintaan logistik. Hubungan spasial AIS–BOEM tidak diasumsikan karena file batas lease spasial tidak tersedia pada proyek ini.
 
----
+## Status Implementasi
 
-## Status Pengerjaan
+| Komponen | Status |
+|---|---|
+| Extract dataset AIS dan BOEM | Diimplementasikan pada script EDA |
+| Transformasi, agregasi, dan validasi | Diimplementasikan pada lima script di `scripts/` |
+| Ekspor hasil analisis | Diimplementasikan: CSV, JSON, dan PNG di `reports/` |
+| Rancangan fact dan dimension | Didokumentasikan sebagai rancangan konseptual |
+| Database fisik, DDL, dan loading ke DBMS | **Belum diimplementasikan** |
+| Status tahap Load ETL | **PARTIAL** — artefak file dihasilkan, belum ada pemuatan ke database |
 
-| Bagian | Status | Lokasi |
-|---|---|---|
-| BAB I – Objective, BSC, KPI | Draft selesai | – |
-| BAB II – Sumber Data & EDA | **Final** (ada 4 catatan yang perlu dicek, lihat "Open Issues") | `reports/BAB_II_Final_Siap_Salin.docx` |
-| Validasi KPI moving/stopped | **Berikutnya** | – |
-| BAB III – Star Schema & DDL | Belum | – |
-| BAB IV – ETL | Belum | – |
-| BAB V – Data Mining | Belum | – |
-| BAB VI – Dashboard & Evaluasi KPI | Belum | – |
-| BAB VII – Pembagian Tugas | Belum | – |
+## Dataset
 
----
+Dataset mentah tidak disertakan dalam repository/arsip ini. Tempatkan file berikut pada struktur direktori yang dijelaskan di bagian Setup.
+
+| Dataset | File |
+|---|---|
+| Telemetri AIS | `processed_AIS_dataset.csv` |
+| Produksi bulanan BOEM | `mv_productiondata.txt` |
+| Master kedalaman air BOEM | `mv_production_waterdepth.txt` |
+| Ringkasan produksi tahunan overall | `mv_productionsum.txt` |
+| Ringkasan produksi tahunan deepwater | `mv_productionsumwd.txt` |
+
+Data produksi bulanan mencakup 1947–2026, sedangkan ringkasan tahunan overall dan deepwater mencakup 1985–2023. Rekonsiliasi hanya dilakukan pada periode yang beririsan.
 
 ## Struktur Folder
 
-```
-tubes/
-├── AGENTS.md                 # brief untuk AI assistant (WAJIB dibaca)
-├── README.md                 # file ini
-├── requirements.txt          # daftar library Python
+```text
+.
+├── AGENTS.md
+├── README.md
+├── requirements.txt
 ├── docs/
-│   └── MASTER_CONTEXT.md     # acuan utama proyek
-├── scripts/                  # script EDA (dan nanti ETL, data mining)
-├── reports/
-│   ├── figures/              # visualisasi EDA (PNG)
-│   ├── *.md                  # laporan EDA per dataset
-│   ├── *.json                # metrik EDA per dataset
-│   └── *.csv                 # tabel ringkasan hasil EDA
-├── notebooks/
-├── database/                 # nanti: DDL dan skema Data Warehouse
-├── dashboard/                # nanti: file dashboard BI
-└── data/
-    ├── raw/                  # TIDAK ada di GitHub → download dari Google Drive
-    │   ├── ais/
-    │   └── boem/
-    └── processed/
+│   ├── MASTER_CONTEXT.md
+│   └── BAB_IV_IMPLEMENTASI_ETL.md
+├── scripts/
+│   ├── eda_ais_dataset.py
+│   ├── eda_ais_eta_distribution.py
+│   ├── eda_boem_production.py
+│   ├── eda_boem_productionsum.py
+│   └── eda_boem_waterdepth.py
+├── audit_ais_kpi.py
+└── reports/
+    ├── *.md
+    ├── *.json
+    ├── *.csv
+    └── figures/*.png
 ```
 
----
+## Setup
 
-## Setup untuk Anggota Tim
+Buat dan aktifkan virtual environment, lalu pasang dependensi:
 
-### 1. Clone repository
-```bash
-git clone https://github.com/Afandixd/Data-Warehouse-and-BI.git
-cd Data-Warehouse-and-BI
-```
-
-### 2. Buat virtual environment dan install library
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 3. Download data dari Google Drive
-Data mentah tidak disimpan di GitHub karena ukurannya besar (AIS ±230 MB).
+Tempatkan data mentah pada direktori berikut:
 
-**Link:** https://drive.google.com/drive/folders/1AtxQoePru2bwQXypxmljUH9K_CVO7TbJ?usp=sharing
-
-Taruh hasil download persis seperti struktur ini:
-```
+```text
 data/raw/ais/processed_AIS_dataset.csv
 data/raw/boem/mv_productiondata.txt
 data/raw/boem/mv_production_waterdepth.txt
@@ -84,72 +75,77 @@ data/raw/boem/mv_productionsum.txt
 data/raw/boem/mv_productionsumwd.txt
 ```
 
-### 4. Salin data ke folder root
-Script EDA membaca data dari **dua lokasi** (root dan `data/raw/`) dan membandingkan hash keduanya. Jadi salinan di root juga harus ada:
-```bash
-cp data/raw/ais/processed_AIS_dataset.csv data/raw/boem/*.txt .
-```
+Direktori `data/raw/` merupakan lokasi utama dataset. Lima script EDA mencari file di direktori tersebut dan menggunakan salinan di root proyek sebagai fallback. Apabila kedua salinan tersedia, script tertentu juga memeriksa kesamaan file melalui checksum. Khusus `audit_ais_kpi.py`, dataset AIS wajib tersedia di `data/raw/ais/processed_AIS_dataset.csv`. Jangan mengubah file mentah.
 
-### 5. Kunci data mentah (supaya tidak ter-edit tanpa sengaja)
-```bash
-chmod 444 data/raw/ais/* data/raw/boem/* processed_AIS_dataset.csv mv_*.txt
-```
+## Script Utama
 
-### 6. Tes setup
+Jalankan dari root proyek dengan Python pada virtual environment:
+
 ```bash
+python scripts/eda_ais_dataset.py
 python scripts/eda_ais_eta_distribution.py
-```
-Kalau berhasil, akan muncul `capped_72h_pct : 72.51` (overall) dan `75.37` (cluster_2).
-
----
-
-## Aturan Kerja Tim
-
-1. **Data mentah tidak boleh diubah.** Semua transformasi menghasilkan file baru di `data/processed/`.
-2. **Kerja di branch sendiri.** Jangan langsung di `main`:
-   ```bash
-   git pull origin main
-   git checkout -b bab3-star-schema
-   # ... kerja ...
-   git add .
-   git commit -m "BAB III: rancangan grain dan fact table"
-   git push -u origin bab3-star-schema
-   ```
-   Setelah itu buat Pull Request di GitHub supaya bisa dicek sebelum digabung ke `main`.
-3. **Selalu `git pull` sebelum mulai kerja.**
-4. **Laporan Word yang dikerjakan bareng disimpan di Google Drive, bukan di Git.** Git tidak bisa menggabungkan perubahan file `.docx`. File Word di `reports/` hanya versi final sebagai acuan.
-5. **Setiap script harus bisa dijalankan ulang** dan menghasilkan angka yang sama (reproducible).
-6. **Angka di laporan harus berasal dari output script.** Jangan mengetik angka dari ingatan atau dari AI.
-
----
-
-## Memakai AI Assistant (ChatGPT, Claude, Gemini, Antigravity, dll.)
-
-Sebelum minta bantuan AI, **upload atau tempel dua file ini ke AI**:
-1. `AGENTS.md`
-2. `docs/MASTER_CONTEXT.md`
-
-Contoh prompt pembuka:
-```
-Aku anggota tim proyek DWBI "Offshore Logistics Performance Analysis".
-Baca AGENTS.md dan MASTER_CONTEXT.md yang aku lampirkan.
-Kalau ada yang bertentangan, AGENTS.md yang berlaku (lebih baru).
-Tugasku sekarang: [contoh: merancang grain dan fact table untuk BAB III.1].
-Jangan kerjakan semua tahap sekaligus. Beri checkpoint untuk aku validasi.
+python scripts/eda_boem_production.py
+python scripts/eda_boem_productionsum.py
+python scripts/eda_boem_waterdepth.py
 ```
 
-Antigravity bisa membaca `AGENTS.md` langsung dari folder proyek. Tetap sebutkan di prompt agar AI membacanya.
+Fungsi masing-masing script:
 
----
+- `eda_ais_dataset.py`: pemeriksaan data AIS, filter Cluster 2, klasifikasi kategori kecepatan, KPI AIS, dan visualisasi.
+- `eda_ais_eta_distribution.py`: distribusi ETA, evaluasi nilai yang mencapai batas 72 jam, serta perbandingan subset Moving dan Stopped.
+- `eda_boem_production.py`: pemeriksaan dan agregasi produksi bulanan, pembentukan `TOTAL_GAS_PROD` dan `TOTAL_LIQUIDS`, serta audit baris tanpa `LEASE_NUMBER`.
+- `eda_boem_productionsum.py`: analisis ringkasan produksi tahunan overall/deepwater dan rekonsiliasi dengan agregasi data bulanan.
+- `eda_boem_waterdepth.py`: kategorisasi kedalaman air, pencocokan lease produksi dengan master water depth, dan agregasi produksi berdasarkan kategori kedalaman.
 
-## Open Issues (belum terjawab)
+`audit_ais_kpi.py` merupakan script tambahan untuk menghitung ulang KPI AIS secara independen dari dataset sumber. Jalankan dari root proyek setelah dataset AIS tersedia:
 
-| No | Masalah | Dampak |
-|---|---|---|
-| 1 | KPI 1 (24,10%) + KPI 3 (77,67%) = 101,77% → definisi moving/stopped atau denominatornya tidak konsisten | KPI belum boleh dipakai sebagai angka final |
-| 2 | Titik referensi `dist_km` belum diketahui (destinasi kapal atau pusat `dest_cluster`) | Interpretasi KPI 5 |
-| 3 | Metode pembentukan `dest_cluster` belum didokumentasikan | Penjelasan area analisis |
-| 4 | Filter persis yang menghasilkan median ETA 19,91 jam (KPI 4) belum diketahui | Validasi KPI 4 |
-| 5 | Satuan `MAX_WTR_DPTH` dicurigai (maksimum 3.402 "ft" terlalu dangkal untuk deepwater GoM) | Kategori kedalaman |
-| 6 | Belum ada file geospasial BOEM (batas lease) | Integrasi spasial AIS–BOEM |
-| 7 | Arti VesselType 31 belum dikonfirmasi dari dokumentasi sumber (standar AIS: 31 = towing) | Label KPI 6 |
+```bash
+python audit_ais_kpi.py
+```
+
+## KPI AIS Acuan
+
+Nilai berikut berasal dari artefak output yang disertakan dan definisi yang diterapkan oleh script:
+
+| KPI | Nilai |
+|---|---:|
+| Fleet Movement Activity Rate | 22,33% |
+| Average Vessel Operating Speed | 5,70 knots |
+| Fleet Stopped Activity Ratio | 77,67% |
+| Estimated Transit Duration | 18,79 hours |
+| Average Destination Distance | 249,68 km |
+| Offshore Logistics Fleet Concentration | 55,11% |
+
+KPI 1 dihitung dari observasi kategori `Slow`, `Moderate`, dan `Fast` dibagi seluruh observasi Cluster 2. KPI 2 adalah rata-rata SOG observasi Moving dengan `VesselType == 31.0`. KPI 3 adalah proporsi kategori `Stopped`. KPI 4 adalah median ETA observasi Moving Cluster 2, dengan nilai 72 jam tetap disertakan. KPI 5 adalah rata-rata `dist_km` terhadap pusat Cluster 2 (29.48085803, -92.21208294). KPI 6 adalah proporsi observasi `VesselType == 31.0` di Cluster 2, bukan persentase kapal unik atau ukuran armada aktual.
+
+## Output
+
+Hasil pemrosesan disimpan pada `reports/`, antara lain:
+
+- JSON metrik: `eda_ais_metrics.json`, `eda_eta_metrics.json`, `eda_boem_production_metrics.json`, `eda_productionsum_metrics.json`, dan `eda_waterdepth_metrics.json`.
+- CSV ringkasan: statistik pergerakan AIS, ringkasan kluster, rekonsiliasi produksi, produksi menurut kategori kedalaman, daftar lease tidak cocok, dan agregasi tahunan.
+- Markdown: laporan EDA dan laporan audit tersimpan di `reports/`. Dokumentasi BAB IV tersimpan di `docs/BAB_IV_IMPLEMENTASI_ETL.md`.
+- PNG: visualisasi pada `reports/figures/`.
+
+## Batasan dan Catatan Data Quality
+
+1. AIS adalah data observasi kapal pada timestamp tertentu; data ini tidak membuktikan jumlah pengiriman, volume barang, ketepatan waktu pengiriman aktual, atau aktivitas bongkar muat.
+2. `VesselType == 31.0` dipertahankan sebagai kode numerik. Tidak diasumsikan sebagai OSV/PSV tanpa referensi otoritatif.
+3. `dist_km` adalah jarak koordinat kapal ke pusat Cluster 2, bukan jarak pelayaran aktual atau jarak ke pelabuhan.
+4. ETA dibatasi maksimal 72 jam dalam data yang dianalisis. Nilai ini merupakan batas pemrosesan/analisis, bukan ETA aktual seluruh kapal.
+5. Pemeriksaan AIS menemukan 29 exact duplicate rows dan 78 duplicate pairs pada grain `(MMSI, BaseDateTime)`. Keduanya teridentifikasi; paket ini tidak menyatakan bahwa seluruh duplikasi telah dihapus.
+6. Sebanyak 19 baris produksi bulanan tidak memiliki `LEASE_NUMBER` dan dikeluarkan dari dataset bersih. Volume yang tercatat pada baris tersebut adalah 1.759.624 STB oil, 1.932.628 MCF total gas (GWG + OWG), dan 37.098 BBL water.
+7. Kategori kedalaman (<656 ft, 656–<3.281 ft, dan ≥3.281 ft) merupakan kategori yang digunakan dalam penelitian, bukan klaim standar hukum/regulasi.
+8. Deepwater merupakan subset dari overall production; keduanya tidak boleh dijumlahkan sebagai total produksi.
+9. Tidak tersedia spatial lease boundary yang memadai untuk menghubungkan observasi AIS dengan lease BOEM secara langsung.
+10. Rancangan star schema pada dokumentasi belum diwujudkan sebagai tabel fisik. Belum tersedia DDL yang dijalankan, DBMS yang terisi, atau proses bulk loading.
+
+## Validasi
+
+Pemeriksaan sintaks dapat dilakukan tanpa dataset mentah:
+
+```bash
+python -m py_compile scripts/*.py audit_ais_kpi.py
+```
+
+Untuk menguji ulang angka dan menghasilkan kembali artefak, seluruh dataset mentah dan dependensi harus tersedia. Angka dalam laporan harus selalu direkonsiliasi dengan output terbaru dari script, bukan disalin dari catatan lama.

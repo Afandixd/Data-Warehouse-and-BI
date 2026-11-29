@@ -1,26 +1,65 @@
 {
   "overall": {
-    "scope": "overall",
+    "scope": "overall_nationwide",
     "total_records": 1098966,
-    "eta_non_null": 1098966,
+    "eta_valid_records": 1098966,
+    "eta_missing_records": 0,
+    "eta_negative_records": 0,
+    "eta_min": 0.1346,
     "eta_max": 72.0,
     "capped_72h_records": 796842,
     "capped_72h_pct": 72.51,
+    "mean_all": 59.8889,
     "median_all": 72.0,
-    "median_excluding_cap": 23.94,
-    "capped_pct_when_sog_eq_0": 89.13,
-    "capped_pct_when_sog_gt_0": 44.12
+    "median_excluding_cap": 23.9418
   },
   "cluster_2": {
-    "scope": "cluster_2",
+    "scope": "cluster_2_all",
     "total_records": 434111,
-    "eta_non_null": 434111,
+    "eta_valid_records": 434111,
+    "eta_missing_records": 0,
+    "eta_negative_records": 0,
+    "eta_min": 0.1759,
     "eta_max": 72.0,
     "capped_72h_records": 327210,
     "capped_72h_pct": 75.37,
+    "mean_all": 60.2545,
     "median_all": 72.0,
-    "median_excluding_cap": 20.22,
-    "capped_pct_when_sog_eq_0": 97.1,
-    "capped_pct_when_sog_gt_0": 42.71
-  }
+    "median_excluding_cap": 20.2157
+  },
+  "cluster_2_moving_kpi4": {
+    "scope": "cluster_2_moving",
+    "total_records": 96926,
+    "eta_valid_records": 96926,
+    "eta_missing_records": 0,
+    "eta_negative_records": 0,
+    "eta_min": 0.1759,
+    "eta_max": 72.0,
+    "capped_72h_records": 1563,
+    "capped_72h_pct": 1.61,
+    "mean_all": 22.6123,
+    "median_all": 18.788,
+    "median_excluding_cap": 18.525
+  },
+  "cluster_2_stopped": {
+    "scope": "cluster_2_stopped",
+    "total_records": 337185,
+    "eta_valid_records": 337185,
+    "eta_missing_records": 0,
+    "eta_negative_records": 0,
+    "eta_min": 2.6523,
+    "eta_max": 72.0,
+    "capped_72h_records": 325647,
+    "capped_72h_pct": 96.58,
+    "mean_all": 71.075,
+    "median_all": 72.0,
+    "median_excluding_cap": 38.8003
+  },
+  "methodological_notes": [
+    "ETA_hours represents kinematic estimated time of arrival derived from vessel transponder telemetry.",
+    "A ceiling effect of 72.0 hours is present in 72.51% of nationwide records and 75.37% of Cluster 2 records.",
+    "For Stopped vessels (SOG <= 2.0 kn), 96.58% are capped at 72.0 hours due to stationary status.",
+    "For Moving vessels (KPI 4 population), only 1.61% (1,563 observations) are capped at 72.0 hours.",
+    "KPI 4 is formally defined as the median ETA of Moving observations in Cluster 2 (18.79 hours)."
+  ]
 }

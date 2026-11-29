@@ -4,11 +4,13 @@
   "unique_mmsi": 12783,
   "unique_vessels_named": 11526,
   "exact_duplicates": 29,
+  "grain_duplicates_mmsi_datetime": 78,
   "cluster_2_focus": {
     "total_pings": 434111,
     "pct_of_all_ais": 39.5,
     "unique_vessels": 3513,
     "vessel_type_31_pings": 239257,
+    "vessel_type_31_moving_pings": 56568,
     "vessel_type_31_pct": 55.11,
     "destination_coordinates": [
       29.48085803073421,
@@ -16,17 +18,23 @@
     ]
   },
   "six_kpi_metrics": {
+    "KPI_1_Fleet_Movement_Activity_Rate_Pct": 22.33,
+    "KPI_2_Average_Vessel_Operating_Speed_Knots": 5.7,
+    "KPI_3_Fleet_Stopped_Activity_Ratio_Pct": 77.67,
+    "KPI_4_Estimated_Transit_Duration_Hours": 18.79,
+    "KPI_5_Average_Destination_Distance_KM": 249.68,
+    "KPI_6_Offshore_Logistics_Fleet_Concentration_Pct": 55.11,
     "KPI_1_Moving_Activity_Rate_Pct": 22.33,
     "KPI_2_Average_Operational_Transit_Speed_Knots": 5.7,
     "KPI_3_Stopped_Ping_Ratio_Pct": 77.67,
-    "KPI_4_Median_Estimated_Transit_Duration_Hours": 18.79,
-    "KPI_5_Average_Hub_Distance_KM": 249.68,
-    "KPI_6_Offshore_Fleet_Intensity_Pct": 55.11
+    "KPI_4_Median_Estimated_Transit_Duration_Hours": 18.79
   },
   "data_limitations_boundary": [
-    "AIS records vessel movement only (telemetry: LAT, LON, SOG, COG, Heading, Status).",
-    "AIS does NOT directly record cargo types, cargo manifest quantities, or freight contracts.",
-    "AIS does NOT contain operator delivery schedules, on-time delivery timestamps, or proof of transfer.",
-    "Spatial proximity to lease coordinates indicates maritime presence, NOT verified cargo drop-off."
+    "AIS records vessel movement telemetrically (LAT, LON, SOG, COG, Heading, Status, Speed_Category).",
+    "AIS does NOT record cargo manifests, commercial freight delivery contracts, or fuel consumption.",
+    "AIS does NOT contain proof of cargo transfer or verified terminal on-time delivery timestamps.",
+    "VesselType 31.0 represents transponder numeric code; it is not assumed to be exclusively PSV/OSV.",
+    "dist_km represents straight-line geographic distance to mathematical cluster center, not voyage distance.",
+    "ETA_hours is an instrument-derived estimate capped at 72 hours, not guaranteed transit duration."
   ]
 }
