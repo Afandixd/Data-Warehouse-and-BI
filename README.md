@@ -83,7 +83,7 @@ File hasil proses ETL menggunakan Pentaho Data Integration dapat diunduh melalui
 
 [Download Output Pentaho](https://drive.google.com/file/d/1K6Cey3_Ws9sA0OEgMlC2wdP1qoEOklul/view?usp=sharing)
 
-Setelah diunduh, ekstrak atau tempatkan seluruh file output ke dalam folder pentaho/output/ pada direktori proyek.
+Setelah diunduh, ekstrak atau tempatkan seluruh file output ke dalam folder pentaho/ pada direktori proyek.
 
 File output meliputi:
 
