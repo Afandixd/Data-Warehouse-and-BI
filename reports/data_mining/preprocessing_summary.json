@@ -1,0 +1,75 @@
+{
+  "raw_rows": 1098966,
+  "raw_columns": 28,
+  "cluster2_rows": 434111,
+  "cluster2_vessels": 3513,
+  "cluster2_start_utc": "2022-03-31 00:00:00",
+  "cluster2_end_utc": "2022-03-31 05:30:26",
+  "initial_categories": {
+    "Stopped": 337185,
+    "Slow": 47050,
+    "Moderate": 39727,
+    "Fast": 10149
+  },
+  "missing_selected": {
+    "MMSI": 0,
+    "BaseDateTime": 0,
+    "LAT": 0,
+    "LON": 0,
+    "SOG": 0,
+    "COG": 0,
+    "VesselType": 0,
+    "dist_km": 0,
+    "Speed_Category": 0
+  },
+  "duplicate_key_excess_before": 7,
+  "sog_sentinel_102_3_initial": 340,
+  "cog_sentinel_360_initial": 33847,
+  "exact_duplicates_removed": 7,
+  "invalid_key_removed": 0,
+  "conflicting_key_rows_removed": 0,
+  "rows_after_key_cleaning": 434104,
+  "invalid_sog_after_key_cleaning": 340,
+  "inconsistent_category_valid_sog": 0,
+  "invalid_current_features_or_status": 340,
+  "cog_unavailable_after_key_cleaning": 33847,
+  "rows_after_current_validation": 433764,
+  "no_next_removed": 3510,
+  "invalid_next_status_removed": 46,
+  "gap_outside_0_15_minutes_removed": 7680,
+  "model_rows": 422528,
+  "model_vessels": 3440,
+  "gap_minutes_median": 1.1833333333333333,
+  "gap_minutes_max": 15.0,
+  "feature_columns": [
+    "LAT",
+    "LON",
+    "SOG",
+    "VesselType",
+    "dist_km",
+    "COG_sin",
+    "COG_cos",
+    "COG_missing",
+    "Hour_sin",
+    "Hour_cos"
+  ],
+  "target_column": "Next_Activity_Status",
+  "target_counts": {
+    "0": 327619,
+    "1": 94909
+  },
+  "status_changes": 6507,
+  "train": {
+    "rows": 338671,
+    "vessels": 2752,
+    "stopped": 263993,
+    "moving": 74678
+  },
+  "test": {
+    "rows": 83857,
+    "vessels": 688,
+    "stopped": 63626,
+    "moving": 20231
+  },
+  "overlapping_mmsi": 0
+}

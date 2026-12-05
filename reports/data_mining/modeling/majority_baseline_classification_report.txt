@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+     Stopped     0.7587    1.0000    0.8628     63626
+      Moving     0.0000    0.0000    0.0000     20231
+
+    accuracy                         0.7587     83857
+   macro avg     0.3794    0.5000    0.4314     83857
+weighted avg     0.5757    0.7587    0.6547     83857

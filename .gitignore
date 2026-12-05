@@ -35,3 +35,11 @@ pentaho/output/
 
 # Execution logs
 *.log
+
+# Local VS Code settings
+.vscode/
+
+# Data Mining generated datasets
+reports/data_mining/ais_model_ready.csv
+reports/data_mining/ais_train.csv
+reports/data_mining/ais_test.csv
